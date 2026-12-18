@@ -1,6 +1,6 @@
 # 知行合一 A 模块｜图文操作卡技术迁移与创新开发指南
 
-版本 1.0 · 开发设计与实验计划。本仓库当前仅发布开发指南。文中代码路径指向开发工作区，未随本次文档发布。所有模型表现、研究假设和验收数字均待本项目实测。接口变更先与 B/C/D 及手机端负责人核对。
+版本 1.0 · 开发设计与实验计划。本仓库包含意图理解核心、离线预览、模拟场景、任务协议和测试。主系统的策略生成、机器人执行和手机端仍需另行集成。所有模型表现、研究假设和验收数字均待本项目实测。接口变更先与 B/C/D 及手机端负责人核对。
 
 **首版目标**　手机拍摄图文操作卡，结合语音修订与当前仿真观测，生成可核验的单物体搬运任务。
 
@@ -15,6 +15,20 @@ flowchart LR
  E --> H[预览与确认]
  H --> I[复核后提交策略模块]
 ```
+
+## 本地运行
+
+在仓库根目录打开 PowerShell，使用 Python 3.13 运行以下命令。
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+[文字入口](modules/intent_understanding/adapter.py) · [离线预览](modules/intent_understanding/multimodal.py) · [任务协议](contracts/v1/task.schema.json) · [设计样例](task_card_cases.json)
+
+现有测试使用模拟输入。下文的操作卡识别、语音修订和真机联调属于开发计划。
 
 ## 1　产品边界与第一次演示
 

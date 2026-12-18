@@ -1,0 +1,2 @@
+-r modules/intent_understanding/requirements.txt
+pytest>=8

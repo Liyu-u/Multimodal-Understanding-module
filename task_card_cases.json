@@ -1,0 +1,139 @@
+{
+  "format": "design-fixture.v1",
+  "usage": "每例独立，override 按顶层字段替换默认值。ID 为示例，默认支持保护项。",
+  "defaults": {
+    "legend": {
+      "A": "red_cube",
+      "B": "blue_cube"
+    },
+    "layout": {
+      "A": "middle",
+      "B": "left"
+    },
+    "caption": "按图摆放，保持未选对象不动",
+    "speech": "只做A，蓝色的别动",
+    "scene": {
+      "r1": [
+        "red_cube",
+        "left"
+      ],
+      "b1": [
+        "blue_cube",
+        "right"
+      ]
+    },
+    "regions": {
+      "left": "zl",
+      "middle": "zm",
+      "right": "zr"
+    },
+    "capacity": 1,
+    "quality": "OK"
+  },
+  "cases": [
+    {
+      "id": "unique",
+      "override": {},
+      "decision": "PREVIEW",
+      "check": "r1→zm，保护 b1"
+    },
+    {
+      "id": "done",
+      "override": {
+        "scene": {
+          "r1": [
+            "red_cube",
+            "middle"
+          ],
+          "b1": [
+            "blue_cube",
+            "right"
+          ]
+        }
+      },
+      "decision": "SATISFIED",
+      "check": "不调用 B/C"
+    },
+    {
+      "id": "changed_image",
+      "override": {
+        "layout": {
+          "A": "left",
+          "B": "middle"
+        }
+      },
+      "decision": "SATISFIED",
+      "check": "同文异图，A 目标变为左区"
+    },
+    {
+      "id": "ambiguous",
+      "override": {
+        "scene": {
+          "r1": [
+            "red_cube",
+            "left"
+          ],
+          "r2": [
+            "red_cube",
+            "right"
+          ],
+          "b1": [
+            "blue_cube",
+            "middle"
+          ]
+        },
+        "capacity": 2
+      },
+      "decision": "ASK",
+      "check": "问选择哪个红块"
+    },
+    {
+      "id": "conflict",
+      "override": {
+        "speech": "A放到右区，蓝色别动"
+      },
+      "decision": "ASK",
+      "check": "确认中区还是右区"
+    },
+    {
+      "id": "edit",
+      "override": {
+        "speech": "只做A，改到右区，蓝色别动"
+      },
+      "decision": "BLOCKED",
+      "check": "右区被保护对象占用"
+    },
+    {
+      "id": "blur",
+      "override": {
+        "quality": "unreadable"
+      },
+      "decision": "RECAPTURE",
+      "check": "重拍"
+    },
+    {
+      "id": "cancel",
+      "override": {
+        "speech": "取消这次操作"
+      },
+      "decision": "BLOCKED",
+      "check": "取消并清空会话"
+    },
+    {
+      "id": "unsupported",
+      "override": {
+        "supports_protection": false
+      },
+      "decision": "UNSUPPORTED",
+      "check": "不能保证保护项"
+    },
+    {
+      "id": "synonym",
+      "override": {
+        "speech": "仅移动A，别碰蓝块"
+      },
+      "decision": "PREVIEW",
+      "check": "r1→zm，保护 b1"
+    }
+  ]
+}
